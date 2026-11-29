@@ -158,7 +158,7 @@
     }
 
     // Active Bank Filter: National + US States + Canadian Provinces (excluding historical year variants)
-    const VARIANT_RE = /\b(variant|ensign|standard|civil|naval|air\s+force|army|merchant|government|vertical|reverse|obverse|unofficial|proposed|alternative|construction|ratio)\b/i;
+    const VARIANT_RE = /\b(variant|ensign|standard|civil|naval|air\s+force|army|merchant|government|vertical|reverse|obverse|unofficial|proposed|alternative|construction|ratio|rotated|hapsburg|habsburg|imperial|royal|presidential|monarchy|empire|kingdom|colonial|defaced|undefaced|coat\s+of\s+arms|jack|banner|pennant|square|pantone|1-2|2-3|3-2|3-5|5-8|various|official|century)\b/i;
 
     function classifyActiveBank(f) {
       const name = (f.name || '').trim();
@@ -166,7 +166,7 @@
       const et = (f.entity_type || '').toLowerCase();
       if (/\(\d{3,4}|1[0-9]{3}|20[0-2][0-9]/.test(name)) return null;
       if (cat === 'historical') return null;
-      if (VARIANT_RE.test(name) || VARIANT_RE.test(cat) || VARIANT_RE.test(et)) return null;
+      if (/\(state\)/i.test(name) || VARIANT_RE.test(name) || VARIANT_RE.test(cat) || VARIANT_RE.test(et)) return null;
 
       if (US_STATES.has(name) && (f.category === 'subdivision' || f.entity_type === 'state')) {
         // Avoid matching the country Georgia
@@ -177,6 +177,59 @@
       if ((f.category || '').toLowerCase() === 'national') return 'national';
       return null;
     }
+
+    const CUSTOM_FLAGS = [
+      {
+        id: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Portugal.svg',
+        name: 'Portugal',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Portugal.svg',
+        wikiUrl: 'https://en.wikipedia.org/wiki/Flag_of_Portugal',
+        group: 'national',
+        continent: 'Europe',
+        colors: ['green', 'red', 'yellow'],
+        layout: 'vertical_stripes'
+      },
+      {
+        id: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg',
+        name: 'United Kingdom',
+        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg',
+        wikiUrl: 'https://en.wikipedia.org/wiki/Flag_of_the_United_Kingdom',
+        group: 'national',
+        continent: 'Europe',
+        colors: ['blue', 'red', 'white'],
+        layout: 'saltire'
+      },
+      {
+        id: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Ireland.svg',
+        name: 'Ireland',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Ireland.svg',
+        wikiUrl: 'https://en.wikipedia.org/wiki/Flag_of_Ireland',
+        group: 'national',
+        continent: 'Europe',
+        colors: ['green', 'white', 'orange'],
+        layout: 'vertical_stripes'
+      },
+      {
+        id: 'https://commons.wikimedia.org/wiki/Special:FilePath/Proposed_flag_of_R%C3%A9union_(VAR).svg',
+        name: 'Réunion (Lö Mahavéli)',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Proposed_flag_of_R%C3%A9union_(VAR).svg',
+        wikiUrl: 'https://en.wikipedia.org/wiki/Flag_of_R%C3%A9union',
+        group: 'national',
+        continent: 'Africa',
+        colors: ['blue', 'red', 'yellow'],
+        layout: 'triangle'
+      },
+      {
+        id: 'https://commons.wikimedia.org/wiki/Special:FilePath/Proposed_flag_of_R%C3%A9union_(ARF).svg',
+        name: 'Réunion (APDR)',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Proposed_flag_of_R%C3%A9union_(ARF).svg',
+        wikiUrl: 'https://en.wikipedia.org/wiki/Flag_of_R%C3%A9union',
+        group: 'national',
+        continent: 'Africa',
+        colors: ['blue', 'white', 'red', 'yellow', 'green'],
+        layout: 'center_emblem'
+      }
+    ];
 
     function normalizeFlags(list) {
       const seenNames = new Set();
@@ -207,6 +260,16 @@
           colors: colors.length ? colors : Object.keys(f.color_coverage || {}),
           layout: (f.visual && f.visual.layout) ? f.visual.layout : ''
         });
+      }
+      for (const cf of CUSTOM_FLAGS) {
+        const dedupKey = `${cf.group}:${cf.name}`;
+        const existingIdx = out.findIndex(x => `${x.group}:${x.name}` === dedupKey);
+        if (existingIdx >= 0) {
+          out[existingIdx] = cf;
+        } else {
+          seenNames.add(dedupKey);
+          out.push(cf);
+        }
       }
       return out;
     }

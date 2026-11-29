@@ -102,7 +102,11 @@ CA_PROVINCES = {
 HEADERS = {"User-Agent": "WhatsThatFlagQuizBot/1.0 (https://whatsthatflag.com)"}
 
 VARIANT_RE = re.compile(
-    r"\b(variant|ensign|standard|civil|naval|air\s+force|army|merchant|government|vertical|reverse|obverse|unofficial|proposed|alternative|construction|ratio)\b",
+    r"\b(variant|ensign|standard|civil|naval|air\s+force|army|merchant|"
+    r"government|vertical|reverse|obverse|unofficial|proposed|alternative|"
+    r"construction|ratio|rotated|hapsburg|habsburg|imperial|royal|"
+    r"presidential|monarchy|empire|kingdom|colonial|defaced|undefaced|"
+    r"coat\s+of\s+arms|jack|banner|pennant|square|pantone|1-2|2-3|3-2|3-5|5-8|various|official|century)\b",
     re.IGNORECASE,
 )
 
@@ -114,7 +118,10 @@ def classify_group(flag: dict):
 
     if re.search(r"\(\d{3,4}|1[0-9]{3}|20[0-2][0-9]", name) or cat == "historical":
         return None
-    if VARIANT_RE.search(name) or VARIANT_RE.search(et) or VARIANT_RE.search(cat):
+    if re.search(r"\(state\)", name, re.IGNORECASE)
+        or VARIANT_RE.search(name)
+        or VARIANT_RE.search(et)
+        or VARIANT_RE.search(cat):
         return None
     if name in US_STATES and (cat == "subdivision" or et == "state"):
         if name == "Georgia" and cat == "national":
@@ -194,6 +201,60 @@ def censor_flag_image(url: str, out_path: Path, reader: easyocr.Reader) -> bool:
     return False
 
 
+CUSTOM_FLAGS = [
+    {
+        "name": "Portugal",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Portugal",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Portugal.svg",
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Europe",
+        "color_coverage": {"green": 0.38, "red": 0.56, "yellow": 0.06},
+        "group": "national",
+    },
+    {
+        "name": "United Kingdom",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_United_Kingdom",
+        "wikipedia_image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg",
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Europe",
+        "color_coverage": {"blue": 0.4, "red": 0.35, "white": 0.25},
+        "group": "national",
+    },
+    {
+        "name": "Ireland",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Ireland",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Ireland.svg",
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Europe",
+        "color_coverage": {"green": 0.33, "white": 0.34, "orange": 0.33},
+        "group": "national",
+    },
+    {
+        "name": "Réunion (Lö Mahavéli)",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_R%C3%A9union",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Proposed_flag_of_R%C3%A9union_(VAR).svg",
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Africa",
+        "color_coverage": {"blue": 0.45, "red": 0.30, "yellow": 0.25},
+        "group": "national",
+    },
+    {
+        "name": "Réunion (APDR)",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_R%C3%A9union",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Proposed_flag_of_R%C3%A9union_(ARF).svg",
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Africa",
+        "color_coverage": {"blue": 0.3, "white": 0.25, "red": 0.25, "yellow": 0.15, "green": 0.05},
+        "group": "national",
+    },
+]
+
+
 def main():
     if not SRC_JSON.exists():
         raise FileNotFoundError(
@@ -231,6 +292,15 @@ def main():
                 print(f"Skipped {f['name']} ({exc})")
 
         active.append(entry)
+
+    for cf in CUSTOM_FLAGS:
+        key = (cf["group"], cf["name"])
+        idx = next((i for i, x in enumerate(active) if (x["group"], x["name"]) == key), None)
+        if idx is not None:
+            active[idx] = cf
+        else:
+            seen.add(key)
+            active.append(cf)
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(
