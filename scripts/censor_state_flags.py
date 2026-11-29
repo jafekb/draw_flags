@@ -118,10 +118,12 @@ def classify_group(flag: dict):
 
     if re.search(r"\(\d{3,4}|1[0-9]{3}|20[0-2][0-9]", name) or cat == "historical":
         return None
-    if re.search(r"\(state\)", name, re.IGNORECASE)
+    if (
+        re.search(r"\(state\)", name, re.IGNORECASE)
         or VARIANT_RE.search(name)
         or VARIANT_RE.search(et)
-        or VARIANT_RE.search(cat):
+        or VARIANT_RE.search(cat)
+    ):
         return None
     if name in US_STATES and (cat == "subdivision" or et == "state"):
         if name == "Georgia" and cat == "national":
