@@ -213,6 +213,187 @@ def censor_flag_image(url: str, out_path: Path, reader: easyocr.Reader) -> bool:
 
 CUSTOM_FLAGS = [
     {
+        "name": "Honduras",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Honduras",
+        "wikipedia_image_url": (
+            "https://upload.wikimedia.org/wikipedia/commons/7/79/Flag_of_Honduras_%281949%E2%80%932022%2C_2026%E2%80%93present%29.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "North America",
+        "color_coverage": {"light_blue": 0.5, "white": 0.5},
+        "group": "national",
+    },
+    {
+        "name": "Syria",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Syria",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Syria_(2025-).svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Asia",
+        "color_coverage": {"green": 0.25, "white": 0.25, "black": 0.25, "red": 0.25},
+        "group": "national",
+    },
+    {
+        "name": "Afghanistan",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Afghanistan",
+        "wikipedia_image_url": (
+            "https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_the_Taliban.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Asia",
+        "color_coverage": {"white": 0.5, "black": 0.5},
+        "group": "national",
+    },
+    {
+        "name": "Palestine",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Palestine",
+        "wikipedia_image_url": (
+            "https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_Palestine.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Asia",
+        "color_coverage": {"black": 0.25, "white": 0.25, "green": 0.25, "red": 0.25},
+        "group": "national",
+    },
+    {
+        "name": "Kosovo",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Kosovo",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Kosovo.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Europe",
+        "color_coverage": {"blue": 0.33, "gold": 0.33, "white": 0.33},
+        "group": "national",
+    },
+    {
+        "name": "Taiwan",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_Republic_of_China",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Republic_of_China.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Asia",
+        "color_coverage": {"red": 0.33, "blue": 0.33, "white": 0.33},
+        "group": "national",
+    },
+    {
+        "name": "Hong Kong",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Hong_Kong",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Hong_Kong.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Asia",
+        "color_coverage": {"red": 0.5, "white": 0.5},
+        "group": "national",
+    },
+    {
+        "name": "Macau",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Macau",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Macau.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Asia",
+        "color_coverage": {"green": 0.33, "white": 0.33, "yellow": 0.33},
+        "group": "national",
+    },
+    {
+        "name": "Puerto Rico",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Puerto_Rico",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Puerto_Rico.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "North America",
+        "color_coverage": {"red": 0.33, "white": 0.33, "blue": 0.33},
+        "group": "national",
+    },
+    {
+        "name": "Greenland",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Greenland",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Greenland.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "North America",
+        "color_coverage": {"white": 0.5, "red": 0.5},
+        "group": "national",
+    },
+    {
+        "name": "Faroe Islands",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_Faroe_Islands",
+        "wikipedia_image_url": (
+            "https://upload.wikimedia.org/wikipedia/commons/3/3c/Flag_of_the_Faroe_Islands.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.33, "red": 0.33, "blue": 0.33},
+        "group": "national",
+    },
+    {
+        "name": "Scotland",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Scotland",
+        "wikipedia_image_url": (
+            "https://upload.wikimedia.org/wikipedia/commons/1/10/Flag_of_Scotland.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Europe",
+        "color_coverage": {"blue": 0.5, "white": 0.5},
+        "group": "national",
+    },
+    {
+        "name": "Wales",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Wales",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Wales.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.33, "green": 0.33, "red": 0.33},
+        "group": "national",
+    },
+    {
+        "name": "England",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_England",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_England.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.5, "red": 0.5},
+        "group": "national",
+    },
+    {
+        "name": "Vatican City",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Vatican_City",
+        "wikipedia_image_url": (
+            "https://upload.wikimedia.org/wikipedia/commons/b/b3/"
+            "Flag_of_Vatican_City_%282023%E2%80%93present%29.svg"
+        ),
+        "category": "national",
+        "entity_type": "country",
+        "continent": "Europe",
+        "color_coverage": {"yellow": 0.5, "white": 0.45, "gold": 0.05},
+        "group": "national",
+    },
+    {
         "name": "Portugal",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Portugal",
         "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Portugal.svg",
@@ -866,9 +1047,12 @@ def main():
                 except Exception as exc:
                     print(f"Skipped {entry['name']} ({exc})")
         key = (entry["group"], entry["name"])
+        cf_wiki = (entry.get("wikipedia_url") or "").lower()
         idx = None
         for i, x in enumerate(active):
-            if (x["group"], x["name"]) == key:
+            x_wiki = (x.get("wikipedia_url") or "").lower()
+            is_pal_alias = entry["name"] == "Palestine" and x["name"] == "State of Palestine"
+            if (x["group"], x["name"]) == key or (cf_wiki and x_wiki == cf_wiki) or is_pal_alias:
                 idx = i
                 break
         if idx is not None:
