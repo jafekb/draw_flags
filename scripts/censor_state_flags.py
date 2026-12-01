@@ -106,7 +106,8 @@ VARIANT_RE = re.compile(
     r"government|vertical|reverse|obverse|unofficial|proposed|alternative|"
     r"construction|ratio|rotated|hapsburg|habsburg|imperial|royal|"
     r"presidential|monarchy|empire|kingdom|colonial|defaced|undefaced|"
-    r"coat\s+of\s+arms|jack|banner|pennant|square|pantone|1-2|2-3|3-2|3-5|5-8|various|official|century)\b",
+    r"coat\s+of\s+arms|jack|banner|pennant|square|pantone|"
+    r"1-2|2-3|3-2|3-5|5-8|various|official|century)\b",
     re.IGNORECASE,
 )
 
@@ -174,13 +175,20 @@ def censor_flag_image(url: str, out_path: Path, reader: easyocr.Reader) -> bool:
     resp = requests.get(url, headers=HEADERS, timeout=20)
     resp.raise_for_status()
 
-    cleaned_svg, stripped_xml = strip_svg_text_nodes(resp.content)
-    # png_bytes = cairosvg.svg2png(bytestring=cleaned_svg, output_width=640)
-    png_bytes = resvg_py.svg_to_bytes(
-        svg_string=cleaned_svg.decode("utf-8"),
-        width=640,
-    )
-    img = Image.open(io.BytesIO(png_bytes)).convert("RGBA")
+    is_svg = url.lower().endswith(".svg") or b"<svg" in resp.content[:512].lower()
+    stripped_xml = False
+    if is_svg:
+        cleaned_svg, stripped_xml = strip_svg_text_nodes(resp.content)
+        png_bytes = resvg_py.svg_to_bytes(
+            svg_string=cleaned_svg.decode("utf-8"),
+            width=640,
+        )
+        img = Image.open(io.BytesIO(png_bytes)).convert("RGBA")
+    else:
+        img = Image.open(io.BytesIO(resp.content)).convert("RGBA")
+        if img.width > 640:
+            new_h = int(round(img.height * (640 / img.width)))
+            img = img.resize((640, new_h), Image.Resampling.LANCZOS)
     arr = np.array(img)
 
     # EasyOCR detects angled & curved text polygons cleanly
@@ -251,8 +259,551 @@ CUSTOM_FLAGS = [
         "category": "national",
         "entity_type": "country",
         "continent": "Africa",
-        "color_coverage": {"blue": 0.3, "white": 0.25, "red": 0.25, "yellow": 0.15, "green": 0.05},
+        "color_coverage": {
+            "blue": 0.3,
+            "white": 0.25,
+            "red": 0.25,
+            "yellow": 0.15,
+            "green": 0.05,
+        },
         "group": "national",
+    },
+    {
+        "name": "San Francisco",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_San_Francisco",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_San_Francisco.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"white": 0.25, "gold": 0.25, "black": 0.25, "red": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "San Francisco (Fog & Gold)",
+        "wikipedia_url": "https://sffoggoldflag.com/",
+        "wikipedia_image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7EINdEXmWdjx7x8af_IXadp1NwnDbFI_Wf7LyL5OwXadAoKWGVa2nhX-4eCxU7Xp4pdykrWrxwcy20Rljfm3VGHDJbh7ZYjM6Pu8WHLIajkOsP37yKSMqohsqWq0tWa01Ky_gK0d9bNs/s1600/San+Francisco+Adapted+Phoenix+Flag_2019_11_clippingMask_Measurements2-01.png",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"gold": 0.33, "gray": 0.33, "white": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Chicago",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Chicago",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Chicago,_Illinois.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"white": 0.33, "light_blue": 0.33, "red": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "San Diego",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_San_Diego",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_San_Diego,_California.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"red": 0.33, "white": 0.33, "gold": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "New York City",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_New_York_City",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_New_York_City.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.33, "white": 0.33, "orange": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Los Angeles",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Los_Angeles",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Los_Angeles,_California.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"green": 0.33, "yellow": 0.33, "red": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Seattle",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Seattle",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Seattle.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"light_blue": 0.5, "white": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Portland (OR)",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Portland,_Oregon",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Portland,_Oregon.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"green": 0.25, "white": 0.25, "blue": 0.25, "yellow": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Denver",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Denver",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Denver,_Colorado.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.25, "red": 0.25, "white": 0.25, "yellow": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Austin",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Austin,_Texas",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Austin,_Texas.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"white": 0.33, "blue": 0.33, "red": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "St. Louis",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_St._Louis",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_St._Louis,_Missouri.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"red": 0.25, "blue": 0.25, "white": 0.25, "yellow": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Philadelphia",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Philadelphia",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Philadelphia,_Pennsylvania.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.5, "yellow": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Boston",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Boston",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Boston.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"light_blue": 0.5, "gold": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Indianapolis",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Indianapolis",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Indianapolis.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.33, "white": 0.33, "red": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Phoenix",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Phoenix",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Phoenix,_Arizona.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"purple": 0.5, "white": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Amsterdam",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Amsterdam",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Amsterdam.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.33, "black": 0.33, "white": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Paris",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Paris",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Paris.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"blue": 0.5, "red": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "City of London",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_City_of_London",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_City_of_London.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.5, "red": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Berlin",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Berlin",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Berlin.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.33, "white": 0.33, "black": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Rome",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Rome",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Rome.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.5, "yellow": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Madrid",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Madrid",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandera_de_Madrid.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"purple": 0.33, "white": 0.33, "gold": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Barcelona",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Barcelona",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Barcelona.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.33, "red": 0.33, "yellow": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Vienna",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Vienna",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Vienna.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.5, "white": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Prague",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Prague",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Prague.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"yellow": 0.5, "red": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Budapest",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Budapest",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Budapest_(2011\u2013).svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.33, "white": 0.33, "green": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Lisbon",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Lisbon",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira_de_Lisboa.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"black": 0.5, "white": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Stockholm",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Stockholm",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Stockholm.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"blue": 0.5, "yellow": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Munich",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Munich",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Munich_(striped).svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"black": 0.5, "yellow": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Antwerp",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Antwerp",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Antwerp.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.25, "white": 0.25, "blue": 0.25, "yellow": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Brussels",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_Brussels-Capital_Region",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Brussels-Capital_Region.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Europe",
+        "color_coverage": {"blue": 0.33, "yellow": 0.33, "white": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Tokyo",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Symbols_of_Tokyo",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Tokyo_Metropolis.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Asia",
+        "color_coverage": {"purple": 0.5, "white": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Kyoto",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Kyoto",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Kyoto,_Kyoto.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Asia",
+        "color_coverage": {"purple": 0.33, "white": 0.33, "gold": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Osaka",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Osaka",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Osaka,_Osaka.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Asia",
+        "color_coverage": {"blue": 0.5, "white": 0.5},
+        "group": "city",
+    },
+    {
+        "name": "Seoul",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Seoul",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Seoul.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Asia",
+        "color_coverage": {"white": 0.25, "blue": 0.25, "red": 0.25, "green": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Toronto",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Toronto",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Toronto,_Canada.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.33, "white": 0.33, "red": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Montreal",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Montreal",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Montreal.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"white": 0.25, "red": 0.25, "green": 0.25, "blue": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Vancouver",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Vancouver",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Vancouver.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"white": 0.25, "blue": 0.25, "green": 0.25, "gold": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Mexico City",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Mexico_City",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Mexico_City.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.33, "white": 0.33, "gold": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Buenos Aires",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Buenos_Aires",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandera_de_la_Ciudad_de_Buenos_Aires.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "South America",
+        "color_coverage": {"white": 0.33, "black": 0.33, "gold": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Rio de Janeiro",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Rio_de_Janeiro",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira_da_cidade_do_Rio_de_Janeiro.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "South America",
+        "color_coverage": {"white": 0.33, "light_blue": 0.33, "red": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "S\u00e3o Paulo",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_S%C3%A3o_Paulo",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira_da_cidade_de_S%C3%A3o_Paulo.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "South America",
+        "color_coverage": {"white": 0.33, "red": 0.33, "black": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Sydney",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Sydney",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Sydney.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Oceania",
+        "color_coverage": {"white": 0.25, "blue": 0.25, "red": 0.25, "yellow": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Auckland",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Auckland",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Auckland.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Oceania",
+        "color_coverage": {"blue": 0.25, "white": 0.25, "yellow": 0.25, "red": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Jerusalem",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Jerusalem",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Jerusalem.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Asia",
+        "color_coverage": {"white": 0.33, "blue": 0.33, "yellow": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Zheleznogorsk",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Zheleznogorsk,_Krasnoyarsk_Krai",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Zheleznogorsk.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "Asia",
+        "color_coverage": {"red": 0.33, "yellow": 0.33, "white": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Pocatello (1992\u20132017)",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Pocatello,_Idaho",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Proud_To_Be_Pocatello_bandera.gif",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"purple": 0.25, "yellow": 0.25, "red": 0.25, "white": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Pocatello (2017\u2013present)",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Pocatello,_Idaho",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Pocatello,_Idaho.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.25, "red": 0.25, "yellow": 0.25, "white": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Provo (1989\u20132015)",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Provo,_Utah",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Provo,_Utah_(1989%E2%80%932015).svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {
+            "white": 0.17,
+            "red": 0.17,
+            "orange": 0.17,
+            "yellow": 0.17,
+            "green": 0.17,
+            "blue": 0.17,
+        },
+        "group": "city",
+    },
+    {
+        "name": "Provo (2015\u2013present)",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Provo,_Utah",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Provo,_Utah_(2015%E2%80%93).svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"white": 0.25, "blue": 0.25, "green": 0.25, "yellow": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Wichita",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Wichita,_Kansas",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Wichita,_Kansas.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"red": 0.33, "white": 0.33, "blue": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Madison",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Madison,_Wisconsin",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Madison,_Wisconsin.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"light_blue": 0.33, "white": 0.33, "yellow": 0.33},
+        "group": "city",
+    },
+    {
+        "name": "Tulsa",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Tulsa,_Oklahoma",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Tulsa,_Oklahoma_(2018\u2013present).svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.25, "yellow": 0.25, "red": 0.25, "white": 0.25},
+        "group": "city",
+    },
+    {
+        "name": "Reno",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Reno,_Nevada",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Reno,_Nevada.svg",
+        "category": "city",
+        "entity_type": "city",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.33, "yellow": 0.33, "white": 0.33},
+        "group": "city",
     },
 ]
 
@@ -284,6 +835,10 @@ def main():
         if group in ("us_state", "ca_province"):
             filename = f"{slugify(f['name'])}.webp"
             out_path = CENSOR_DIR / filename
+            if out_path.exists():
+                entry["censored_image_url"] = f"/flags_censored/{filename}"
+                active.append(entry)
+                continue
             try:
                 if censor_flag_image(f["wikipedia_image_url"], out_path, reader):
                     entry["censored_image_url"] = f"/flags_censored/{filename}"
@@ -295,14 +850,32 @@ def main():
 
         active.append(entry)
 
-    for cf in CUSTOM_FLAGS:
-        key = (cf["group"], cf["name"])
-        idx = next((i for i, x in enumerate(active) if (x["group"], x["name"]) == key), None)
+    for cf in tqdm(CUSTOM_FLAGS):
+        entry = dict(cf)
+        if entry.get("group") == "city":
+            filename = f"{slugify(entry['name'])}.webp"
+            out_path = CENSOR_DIR / filename
+            if out_path.exists():
+                entry["censored_image_url"] = f"/flags_censored/{filename}"
+            else:
+                try:
+                    url = entry["wikipedia_image_url"]
+                    if censor_flag_image(url, out_path, reader):
+                        entry["censored_image_url"] = f"/flags_censored/{filename}"
+                        print(f"Censored: {entry['name']}")
+                except Exception as exc:
+                    print(f"Skipped {entry['name']} ({exc})")
+        key = (entry["group"], entry["name"])
+        idx = None
+        for i, x in enumerate(active):
+            if (x["group"], x["name"]) == key:
+                idx = i
+                break
         if idx is not None:
-            active[idx] = cf
+            active[idx] = entry
         else:
             seen.add(key)
-            active.append(cf)
+            active.append(entry)
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(
