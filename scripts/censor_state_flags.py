@@ -271,7 +271,7 @@ CUSTOM_FLAGS = [
     {
         "name": "San Francisco",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_San_Francisco",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_San_Francisco.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_San_Francisco%2C_California.svg",
         "category": "city",
         "entity_type": "city",
         "continent": "North America",
@@ -281,7 +281,7 @@ CUSTOM_FLAGS = [
     {
         "name": "San Francisco (Fog & Gold)",
         "wikipedia_url": "https://sffoggoldflag.com/",
-        "wikipedia_image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7EINdEXmWdjx7x8af_IXadp1NwnDbFI_Wf7LyL5OwXadAoKWGVa2nhX-4eCxU7Xp4pdykrWrxwcy20Rljfm3VGHDJbh7ZYjM6Pu8WHLIajkOsP37yKSMqohsqWq0tWa01Ky_gK0d9bNs/s1600/San+Francisco+Adapted+Phoenix+Flag_2019_11_clippingMask_Measurements2-01.png",
+        "wikipedia_image_url": "https://sffoggoldflag.com/cdn/shop/files/SFFogGoldFlag_2023Nov_3x5_f9d07567-b1d9-44c0-a7fc-cd4b38ba45ad.png?v=1706401528&width=1946",
         "category": "city",
         "entity_type": "city",
         "continent": "North America",
@@ -331,7 +331,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Seattle",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Seattle",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Seattle.svg",
+        "wikipedia_image_url": "https://en.wikipedia.org/wiki/Special:FilePath/Flag_of_Seattle.svg",
         "category": "city",
         "entity_type": "city",
         "continent": "North America",
@@ -461,7 +461,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Rome",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Rome",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Rome.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Rome_(with_Lesser_Arms).svg",
         "category": "city",
         "entity_type": "city",
         "continent": "Europe",
@@ -471,7 +471,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Madrid",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Madrid",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandera_de_Madrid.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Madrid_(city)_Spain.svg",
         "category": "city",
         "entity_type": "city",
         "continent": "Europe",
@@ -491,7 +491,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Vienna",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Vienna",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Vienna.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Vienna_(state).svg",
         "category": "city",
         "entity_type": "city",
         "continent": "Europe",
@@ -511,7 +511,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Budapest",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Budapest",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Budapest_(2011\u2013).svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Budapest_(2011-).svg",
         "category": "city",
         "entity_type": "city",
         "continent": "Europe",
@@ -521,7 +521,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Lisbon",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Lisbon",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandeira_de_Lisboa.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Lisbon.svg",
         "category": "city",
         "entity_type": "city",
         "continent": "Europe",
@@ -551,7 +551,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Antwerp",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Antwerp",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Antwerp.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Antwerp_(City).svg",
         "category": "city",
         "entity_type": "city",
         "continent": "Europe",
@@ -571,7 +571,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Tokyo",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Symbols_of_Tokyo",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Tokyo_Metropolis.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Tokyo_Metropolis_(symbol).svg",
         "category": "city",
         "entity_type": "city",
         "continent": "Asia",
@@ -581,7 +581,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Kyoto",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Kyoto",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Kyoto,_Kyoto.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Kyoto_City.svg",
         "category": "city",
         "entity_type": "city",
         "continent": "Asia",
@@ -641,7 +641,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Mexico City",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Mexico_City",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Mexico_City.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Mexico_City%2C_Mexico.svg",
         "category": "city",
         "entity_type": "city",
         "continent": "North America",
@@ -681,7 +681,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Sydney",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Sydney",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Sydney.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/City_of_Sydney_Flag.svg",
         "category": "city",
         "entity_type": "city",
         "continent": "Oceania",
@@ -778,7 +778,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Madison",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Madison,_Wisconsin",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Madison,_Wisconsin.svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Madison%2C_Wisconsin_(2018%E2%80%93present).svg",
         "category": "city",
         "entity_type": "city",
         "continent": "North America",
@@ -788,7 +788,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Tulsa",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Tulsa,_Oklahoma",
-        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Tulsa,_Oklahoma_(2018\u2013present).svg",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Tulsa%2C_Oklahoma_(2018).svg",
         "category": "city",
         "entity_type": "city",
         "continent": "North America",
