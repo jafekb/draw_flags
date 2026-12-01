@@ -106,7 +106,8 @@ VARIANT_RE = re.compile(
     r"government|vertical|reverse|obverse|unofficial|proposed|alternative|"
     r"construction|ratio|rotated|hapsburg|habsburg|imperial|royal|"
     r"presidential|monarchy|empire|kingdom|colonial|defaced|undefaced|"
-    r"coat\s+of\s+arms|jack|banner|pennant|square|pantone|1-2|2-3|3-2|3-5|5-8|various|official|century)\b",
+    r"coat\s+of\s+arms|jack|banner|pennant|square|pantone|"
+    r"1-2|2-3|3-2|3-5|5-8|various|official|century)\b",
     re.IGNORECASE,
 )
 
@@ -258,7 +259,13 @@ CUSTOM_FLAGS = [
         "category": "national",
         "entity_type": "country",
         "continent": "Africa",
-        "color_coverage": {"blue": 0.3, "white": 0.25, "red": 0.25, "yellow": 0.15, "green": 0.05},
+        "color_coverage": {
+            "blue": 0.3,
+            "white": 0.25,
+            "red": 0.25,
+            "yellow": 0.15,
+            "green": 0.05,
+        },
         "group": "national",
     },
     {
@@ -738,7 +745,14 @@ CUSTOM_FLAGS = [
         "category": "city",
         "entity_type": "city",
         "continent": "North America",
-        "color_coverage": {"white": 0.17, "red": 0.17, "orange": 0.17, "yellow": 0.17, "green": 0.17, "blue": 0.17},
+        "color_coverage": {
+            "white": 0.17,
+            "red": 0.17,
+            "orange": 0.17,
+            "yellow": 0.17,
+            "green": 0.17,
+            "blue": 0.17,
+        },
         "group": "city",
     },
     {
@@ -845,13 +859,18 @@ def main():
                 entry["censored_image_url"] = f"/flags_censored/{filename}"
             else:
                 try:
-                    if censor_flag_image(entry["wikipedia_image_url"], out_path, reader):
+                    url = entry["wikipedia_image_url"]
+                    if censor_flag_image(url, out_path, reader):
                         entry["censored_image_url"] = f"/flags_censored/{filename}"
                         print(f"Censored: {entry['name']}")
                 except Exception as exc:
                     print(f"Skipped {entry['name']} ({exc})")
         key = (entry["group"], entry["name"])
-        idx = next((i for i, x in enumerate(active) if (x["group"], x["name"]) == key), None)
+        idx = None
+        for i, x in enumerate(active):
+            if (x["group"], x["name"]) == key:
+                idx = i
+                break
         if idx is not None:
             active[idx] = entry
         else:
