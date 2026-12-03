@@ -1228,9 +1228,7 @@ CUSTOM_FLAGS = [
     },
     {
         "name": "U.S. Virgin Islands",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/Flag_of_the_United_States_Virgin_Islands"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_United_States_Virgin_Islands",
         "wikipedia_image_url": (
             "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_United_States_Virgin_Islands.svg"
         ),
@@ -1326,9 +1324,7 @@ CUSTOM_FLAGS = [
     },
     {
         "name": "Australian Capital Territory",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/Flag_of_the_Australian_Capital_Territory"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_Australian_Capital_Territory",
         "wikipedia_image_url": (
             "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Australian_Capital_Territory.svg"
         ),
@@ -1359,9 +1355,7 @@ CUSTOM_FLAGS = [
     },
     {
         "name": "Progress Pride",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/Rainbow_flag_(LGBT)#Progress_Pride_Flag"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Rainbow_flag_(LGBT)#Progress_Pride_Flag",
         "wikipedia_image_url": (
             "https://upload.wikimedia.org/wikipedia/commons/f/fd/LGBTQ%2B_rainbow_flag_Quasar_%22Progress%22_variant.svg"
         ),
@@ -1459,9 +1453,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Sámi",
         "wikipedia_url": "https://en.wikipedia.org/wiki/S%C3%A1mi_flag",
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/Sami_flag.svg"
-        ),
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sami_flag.svg",
         "category": "pride_cultural",
         "entity_type": "cultural",
         "continent": "Europe",
@@ -1495,9 +1487,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Juneteenth",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Juneteenth_flag",
-        "wikipedia_image_url": (
-            "https://en.wikipedia.org/wiki/Special:FilePath/Juneteenth_flag.svg"
-        ),
+        "wikipedia_image_url": "https://en.wikipedia.org/wiki/Special:FilePath/Juneteenth_flag.svg",
         "category": "pride_cultural",
         "entity_type": "cultural",
         "continent": "North America",
@@ -1555,9 +1545,7 @@ CUSTOM_FLAGS = [
     {
         "name": "ASEAN",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_ASEAN",
-        "wikipedia_image_url": (
-            "https://upload.wikimedia.org/wikipedia/en/c/c1/ASEAN_Flag.svg"
-        ),
+        "wikipedia_image_url": "https://upload.wikimedia.org/wikipedia/en/c/c1/ASEAN_Flag.svg",
         "category": "org",
         "entity_type": "organization",
         "continent": "Asia",
@@ -1638,12 +1626,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Alpha",
         "subtitle": "Diver down, keep clear",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Alfa.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Alfa.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1653,12 +1637,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Bravo",
         "subtitle": "Carrying dangerous cargo",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Bravo.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Bravo.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1668,9 +1648,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Charlie",
         "subtitle": "Affirmative (Yes)",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
         "wikipedia_image_url": (
             "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Charlie.svg"
         ),
@@ -1683,12 +1661,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Delta",
         "subtitle": "Keep clear, maneuvering difficulty",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Delta.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Delta.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1698,12 +1672,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Golf",
         "subtitle": "I require a pilot",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Golf.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Golf.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1713,12 +1683,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Hotel",
         "subtitle": "Pilot on board",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Hotel.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Hotel.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1728,12 +1694,8 @@ CUSTOM_FLAGS = [
     {
         "name": "India",
         "subtitle": "Altering course to port",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_India.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_India.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1743,9 +1705,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Juliett",
         "subtitle": "On fire, keep clear",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
         "wikipedia_image_url": (
             "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Juliett.svg"
         ),
@@ -1758,12 +1718,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Kilo",
         "subtitle": "Wish to communicate",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Kilo.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Kilo.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1773,12 +1729,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Lima",
         "subtitle": "Stop your vessel",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Lima.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Lima.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1788,9 +1740,7 @@ CUSTOM_FLAGS = [
     {
         "name": "November",
         "subtitle": "Negative (No)",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
         "wikipedia_image_url": (
             "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_November.svg"
         ),
@@ -1803,12 +1753,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Oscar",
         "subtitle": "Man overboard",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Oscar.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Oscar.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1818,12 +1764,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Papa",
         "subtitle": "About to sail",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Papa.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Papa.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1833,12 +1775,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Quebec",
         "subtitle": "Healthy, request clearance",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Quebec.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Quebec.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1848,12 +1786,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Sierra",
         "subtitle": "Engines going astern",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Sierra.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Sierra.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1863,9 +1797,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Uniform",
         "subtitle": "Heading into danger",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
         "wikipedia_image_url": (
             "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Uniform.svg"
         ),
@@ -1878,12 +1810,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Victor",
         "subtitle": "Require assistance",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Victor.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Victor.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -1893,9 +1821,7 @@ CUSTOM_FLAGS = [
     {
         "name": "Whiskey",
         "subtitle": "Require medical help",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
         "wikipedia_image_url": (
             "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Whiskey.svg"
         ),
@@ -1908,12 +1834,8 @@ CUSTOM_FLAGS = [
     {
         "name": "Zulu",
         "subtitle": "Require a tugboat",
-        "wikipedia_url": (
-            "https://en.wikipedia.org/wiki/International_maritime_signal_flags"
-        ),
-        "wikipedia_image_url": (
-            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Zulu.svg"
-        ),
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Zulu.svg",
         "category": "maritime",
         "entity_type": "maritime",
         "continent": null,
@@ -2076,14 +1998,8 @@ def main():
         idx = None
         for i, x in enumerate(active):
             x_wiki = (x.get("wikipedia_url") or "").lower()
-            is_pal_alias = (
-                entry["name"] == "Palestine" and x["name"] == "State of Palestine"
-            )
-            if (
-                (x["group"], x["name"]) == key
-                or (cf_wiki and x_wiki == cf_wiki)
-                or is_pal_alias
-            ):
+            is_pal_alias = entry["name"] == "Palestine" and x["name"] == "State of Palestine"
+            if (x["group"], x["name"]) == key or (cf_wiki and x_wiki == cf_wiki) or is_pal_alias:
                 idx = i
                 break
         if idx is not None:
