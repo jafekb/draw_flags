@@ -986,6 +986,953 @@ CUSTOM_FLAGS = [
         "color_coverage": {"blue": 0.33, "yellow": 0.33, "white": 0.33},
         "group": "city",
     },
+    {
+        "name": "Catalonia",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Catalonia",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Catalonia.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"yellow": 0.56, "red": 0.44},
+        "group": "region",
+    },
+    {
+        "name": "Basque Country",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Ikurri%C3%B1a",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Basque_Country.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.5, "green": 0.25, "white": 0.25},
+        "group": "region",
+    },
+    {
+        "name": "Andalusia",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Andalusia",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Andaluc%C3%ADa.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"green": 0.65, "white": 0.35},
+        "group": "region",
+    },
+    {
+        "name": "Galicia",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Galicia",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Galician_flag.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.75, "light_blue": 0.25},
+        "group": "region",
+    },
+    {
+        "name": "Brittany",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Brittany",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Brittany_(Gwenn_ha_du).svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.5, "black": 0.5},
+        "group": "region",
+    },
+    {
+        "name": "Cornwall",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Saint_Piran%27s_Flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Cornwall.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"black": 0.75, "white": 0.25},
+        "group": "region",
+    },
+    {
+        "name": "Corsica",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Corsica",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Corsica.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.8, "black": 0.2},
+        "group": "region",
+    },
+    {
+        "name": "Sardinia",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Sardinia",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Sardinia.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.55, "red": 0.25, "black": 0.2},
+        "group": "region",
+    },
+    {
+        "name": "Sicily",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Sicily",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Sicily.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.48, "yellow": 0.48, "brown": 0.04},
+        "group": "region",
+    },
+    {
+        "name": "Bavaria",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Bavaria",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Bavaria_(striped).svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.5, "light_blue": 0.5},
+        "group": "region",
+    },
+    {
+        "name": "Flanders",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Flanders",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Flanders.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"yellow": 0.7, "black": 0.25, "red": 0.05},
+        "group": "region",
+    },
+    {
+        "name": "Wallonia",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Wallonia",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Wallonia.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"yellow": 0.75, "red": 0.25},
+        "group": "region",
+    },
+    {
+        "name": "Isle of Man",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_Isle_of_Man",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Isle_of_Man.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.85, "white": 0.1, "yellow": 0.05},
+        "group": "region",
+    },
+    {
+        "name": "Jersey",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Jersey",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Jersey.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.65, "red": 0.3, "yellow": 0.05},
+        "group": "region",
+    },
+    {
+        "name": "Guernsey",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Guernsey",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Guernsey.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.65, "red": 0.25, "yellow": 0.1},
+        "group": "region",
+    },
+    {
+        "name": "Gibraltar",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Gibraltar",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Gibraltar.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.6, "red": 0.35, "yellow": 0.05},
+        "group": "region",
+    },
+    {
+        "name": "Åland Islands",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_%C3%85land",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_%C3%85land.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"blue": 0.6, "yellow": 0.25, "red": 0.15},
+        "group": "region",
+    },
+    {
+        "name": "Northern Ireland",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Ulster_Banner",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Northern_Ireland_(1953%E2%80%931972).svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Europe",
+        "color_coverage": {"white": 0.65, "red": 0.3, "yellow": 0.05},
+        "group": "region",
+    },
+    {
+        "name": "Guam",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Guam",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Guam.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"blue": 0.75, "red": 0.15, "white": 0.1},
+        "group": "region",
+    },
+    {
+        "name": "American Samoa",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_American_Samoa",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_American_Samoa.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"blue": 0.4, "white": 0.35, "red": 0.25},
+        "group": "region",
+    },
+    {
+        "name": "U.S. Virgin Islands",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_United_States_Virgin_Islands",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_United_States_Virgin_Islands.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "North America",
+        "color_coverage": {"white": 0.7, "yellow": 0.15, "blue": 0.1, "red": 0.05},
+        "group": "region",
+    },
+    {
+        "name": "New South Wales",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_New_South_Wales",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_New_South_Wales.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"blue": 0.7, "red": 0.15, "white": 0.15},
+        "group": "region",
+    },
+    {
+        "name": "Victoria",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Victoria",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Victoria_(Australia).svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"blue": 0.72, "white": 0.16, "red": 0.12},
+        "group": "region",
+    },
+    {
+        "name": "Queensland",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Queensland",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Queensland.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"blue": 0.72, "white": 0.16, "light_blue": 0.12},
+        "group": "region",
+    },
+    {
+        "name": "Western Australia",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Western_Australia",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Western_Australia.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"blue": 0.72, "yellow": 0.14, "white": 0.14},
+        "group": "region",
+    },
+    {
+        "name": "South Australia",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_South_Australia",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_South_Australia.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"blue": 0.72, "yellow": 0.14, "white": 0.14},
+        "group": "region",
+    },
+    {
+        "name": "Tasmania",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Tasmania",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Tasmania.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"blue": 0.72, "white": 0.14, "red": 0.14},
+        "group": "region",
+    },
+    {
+        "name": "Northern Territory",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_Northern_Territory",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Northern_Territory.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"orange": 0.55, "black": 0.3, "white": 0.15},
+        "group": "region",
+    },
+    {
+        "name": "Australian Capital Territory",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_Australian_Capital_Territory",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Australian_Capital_Territory.svg"
+        ),
+        "category": "region",
+        "entity_type": "region",
+        "continent": "Oceania",
+        "color_coverage": {"yellow": 0.55, "blue": 0.35, "white": 0.1},
+        "group": "region",
+    },
+    {
+        "name": "Rainbow Pride",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Rainbow_flag_(LGBT)",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Gay_Pride_Flag.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": null,
+        "color_coverage": {
+            "red": 0.17,
+            "orange": 0.17,
+            "yellow": 0.17,
+            "green": 0.17,
+            "blue": 0.16,
+            "purple": 0.16,
+        },
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Progress Pride",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Rainbow_flag_(LGBT)#Progress_Pride_Flag",
+        "wikipedia_image_url": (
+            "https://upload.wikimedia.org/wikipedia/commons/f/fd/LGBTQ%2B_rainbow_flag_Quasar_%22Progress%22_variant.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": null,
+        "color_coverage": {
+            "red": 0.15,
+            "orange": 0.15,
+            "yellow": 0.15,
+            "green": 0.15,
+            "blue": 0.15,
+            "purple": 0.15,
+            "black": 0.1,
+        },
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Transgender Pride",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Transgender_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Transgender_Pride_flag.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": null,
+        "color_coverage": {"light_blue": 0.4, "pink": 0.4, "white": 0.2},
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Bisexual Pride",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Bisexual_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Bisexual_Pride_Flag.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": null,
+        "color_coverage": {"pink": 0.4, "blue": 0.4, "purple": 0.2},
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Lesbian Pride",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Lesbian_flags",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Lesbian_Pride_Flag_2019.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": null,
+        "color_coverage": {"orange": 0.4, "pink": 0.4, "white": 0.2},
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Pansexual Pride",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Pansexual_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Pansexuality_Pride_Flag.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": null,
+        "color_coverage": {"pink": 0.34, "yellow": 0.33, "light_blue": 0.33},
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Non-Binary Pride",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Non-binary_gender#Flags",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Nonbinary_flag.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": null,
+        "color_coverage": {
+            "yellow": 0.25,
+            "white": 0.25,
+            "purple": 0.25,
+            "black": 0.25,
+        },
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Asexual Pride",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Asexual_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Asexual_Pride_Flag.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": null,
+        "color_coverage": {"black": 0.25, "gray": 0.25, "white": 0.25, "purple": 0.25},
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Sámi",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/S%C3%A1mi_flag",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sami_flag.svg",
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": "Europe",
+        "color_coverage": {"red": 0.35, "blue": 0.35, "green": 0.15, "yellow": 0.15},
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Romani",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_Romani_people",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Romani_people.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": "Europe",
+        "color_coverage": {"blue": 0.45, "green": 0.45, "red": 0.1},
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Pan-African",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Pan-African_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_UNIA.svg"
+        ),
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": "Africa",
+        "color_coverage": {"red": 0.33, "black": 0.34, "green": 0.33},
+        "group": "pride_cultural",
+    },
+    {
+        "name": "Juneteenth",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Juneteenth_flag",
+        "wikipedia_image_url": "https://en.wikipedia.org/wiki/Special:FilePath/Juneteenth_flag.svg",
+        "category": "pride_cultural",
+        "entity_type": "cultural",
+        "continent": "North America",
+        "color_coverage": {"blue": 0.45, "red": 0.45, "white": 0.1},
+        "group": "pride_cultural",
+    },
+    {
+        "name": "United Nations",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_United_Nations",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_United_Nations.svg"
+        ),
+        "category": "org",
+        "entity_type": "organization",
+        "continent": null,
+        "color_coverage": {"light_blue": 0.8, "white": 0.2},
+        "group": "org",
+    },
+    {
+        "name": "European Union",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Europe",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Europe.svg"
+        ),
+        "category": "org",
+        "entity_type": "organization",
+        "continent": "Europe",
+        "color_coverage": {"blue": 0.88, "yellow": 0.12},
+        "group": "org",
+    },
+    {
+        "name": "African Union",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_the_African_Union",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_African_Union.svg"
+        ),
+        "category": "org",
+        "entity_type": "organization",
+        "continent": "Africa",
+        "color_coverage": {"green": 0.75, "white": 0.15, "gold": 0.1},
+        "group": "org",
+    },
+    {
+        "name": "NATO",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_NATO",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_NATO.svg"
+        ),
+        "category": "org",
+        "entity_type": "organization",
+        "continent": null,
+        "color_coverage": {"blue": 0.85, "white": 0.15},
+        "group": "org",
+    },
+    {
+        "name": "ASEAN",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_ASEAN",
+        "wikipedia_image_url": "https://upload.wikimedia.org/wikipedia/en/c/c1/ASEAN_Flag.svg",
+        "category": "org",
+        "entity_type": "organization",
+        "continent": "Asia",
+        "color_coverage": {"blue": 0.75, "red": 0.12, "yellow": 0.08, "white": 0.05},
+        "group": "org",
+    },
+    {
+        "name": "Olympic Flag",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Olympic_symbols#Flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Olympic_flag.svg"
+        ),
+        "category": "org",
+        "entity_type": "organization",
+        "continent": null,
+        "color_coverage": {
+            "white": 0.8,
+            "blue": 0.04,
+            "yellow": 0.04,
+            "black": 0.04,
+            "green": 0.04,
+            "red": 0.04,
+        },
+        "group": "org",
+    },
+    {
+        "name": "Red Cross",
+        "wikipedia_url": (
+            "https://en.wikipedia.org/wiki/Emblems_of_the_International_Red_Cross_and_Red_Crescent_Movement"
+        ),
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Red_Cross.svg"
+        ),
+        "category": "org",
+        "entity_type": "organization",
+        "continent": null,
+        "color_coverage": {"white": 0.8, "red": 0.2},
+        "group": "org",
+    },
+    {
+        "name": "Red Crescent",
+        "wikipedia_url": (
+            "https://en.wikipedia.org/wiki/Emblems_of_the_International_Red_Cross_and_Red_Crescent_Movement#Red_Crescent"
+        ),
+        "wikipedia_image_url": (
+            "https://upload.wikimedia.org/wikipedia/commons/0/0f/Flag_of_the_Red_Crescent.svg"
+        ),
+        "category": "org",
+        "entity_type": "organization",
+        "continent": null,
+        "color_coverage": {"white": 0.8, "red": 0.2},
+        "group": "org",
+    },
+    {
+        "name": "Antarctica",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flags_of_Antarctica",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/True_South_Antarctic_Flag.svg"
+        ),
+        "category": "org",
+        "entity_type": "organization",
+        "continent": "Antarctica",
+        "color_coverage": {"blue": 0.5, "white": 0.5},
+        "group": "org",
+    },
+    {
+        "name": "Planet Earth",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Flag_of_Earth",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/International_Flag_of_Planet_Earth.svg"
+        ),
+        "category": "org",
+        "entity_type": "organization",
+        "continent": null,
+        "color_coverage": {"blue": 0.78, "white": 0.22},
+        "group": "org",
+    },
+    {
+        "name": "Alpha",
+        "subtitle": "Diver down, keep clear",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Alfa.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"white": 0.5, "blue": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "Bravo",
+        "subtitle": "Carrying dangerous cargo",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Bravo.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"red": 1.0},
+        "group": "maritime",
+    },
+    {
+        "name": "Charlie",
+        "subtitle": "Affirmative (Yes)",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Charlie.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"blue": 0.4, "white": 0.4, "red": 0.2},
+        "group": "maritime",
+    },
+    {
+        "name": "Delta",
+        "subtitle": "Keep clear, maneuvering difficulty",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Delta.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"blue": 0.5, "yellow": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "Golf",
+        "subtitle": "I require a pilot",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Golf.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"yellow": 0.5, "blue": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "Hotel",
+        "subtitle": "Pilot on board",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Hotel.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"white": 0.5, "red": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "India",
+        "subtitle": "Altering course to port",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_India.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"yellow": 0.8, "black": 0.2},
+        "group": "maritime",
+    },
+    {
+        "name": "Juliett",
+        "subtitle": "On fire, keep clear",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Juliett.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"blue": 0.67, "white": 0.33},
+        "group": "maritime",
+    },
+    {
+        "name": "Kilo",
+        "subtitle": "Wish to communicate",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Kilo.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"yellow": 0.5, "blue": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "Lima",
+        "subtitle": "Stop your vessel",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Lima.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"yellow": 0.5, "black": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "November",
+        "subtitle": "Negative (No)",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_November.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"blue": 0.5, "white": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "Oscar",
+        "subtitle": "Man overboard",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Oscar.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"red": 0.5, "yellow": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "Papa",
+        "subtitle": "About to sail",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Papa.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"blue": 0.64, "white": 0.36},
+        "group": "maritime",
+    },
+    {
+        "name": "Quebec",
+        "subtitle": "Healthy, request clearance",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Quebec.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"yellow": 1.0},
+        "group": "maritime",
+    },
+    {
+        "name": "Sierra",
+        "subtitle": "Engines going astern",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Sierra.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"white": 0.64, "blue": 0.36},
+        "group": "maritime",
+    },
+    {
+        "name": "Uniform",
+        "subtitle": "Heading into danger",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Uniform.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"red": 0.5, "white": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "Victor",
+        "subtitle": "Require assistance",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Victor.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"white": 0.6, "red": 0.4},
+        "group": "maritime",
+    },
+    {
+        "name": "Whiskey",
+        "subtitle": "Require medical help",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Whiskey.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"blue": 0.45, "white": 0.35, "red": 0.2},
+        "group": "maritime",
+    },
+    {
+        "name": "Zulu",
+        "subtitle": "Require a tugboat",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+        "wikipedia_image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/ICS_Zulu.svg",
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"yellow": 0.25, "black": 0.25, "red": 0.25, "blue": 0.25},
+        "group": "maritime",
+    },
+    {
+        "name": "Diver Down",
+        "subtitle": "Scuba diver below",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Diver_down_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Diver_Down_flag.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"red": 0.75, "white": 0.25},
+        "group": "maritime",
+    },
+    {
+        "name": "Jolly Roger",
+        "subtitle": "Historic pirate ensign",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Jolly_Roger",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Pirate_Flag_of_Jack_Rackham.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "maritime",
+        "continent": null,
+        "color_coverage": {"black": 0.8, "white": 0.2},
+        "group": "maritime",
+    },
+    {
+        "name": "Checkered Flag",
+        "subtitle": "Race finished",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Racing_flags",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/F1_chequered_flag.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "racing",
+        "continent": null,
+        "color_coverage": {"black": 0.5, "white": 0.5},
+        "group": "maritime",
+    },
+    {
+        "name": "Yellow Flag",
+        "subtitle": "Caution, no overtaking",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Racing_flags#Yellow_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Auto_Racing_Yellow.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "racing",
+        "continent": null,
+        "color_coverage": {"yellow": 1.0},
+        "group": "maritime",
+    },
+    {
+        "name": "Red Flag",
+        "subtitle": "Session stopped",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Racing_flags#Red_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/F1_red_flag.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "racing",
+        "continent": null,
+        "color_coverage": {"red": 1.0},
+        "group": "maritime",
+    },
+    {
+        "name": "Green Flag",
+        "subtitle": "Track clear, go",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Racing_flags#Green_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Auto_Racing_Green.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "racing",
+        "continent": null,
+        "color_coverage": {"green": 1.0},
+        "group": "maritime",
+    },
+    {
+        "name": "Black Flag",
+        "subtitle": "Driver disqualified",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Racing_flags#Black_flag",
+        "wikipedia_image_url": (
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Auto_racing_disqualification_flag.svg"
+        ),
+        "category": "maritime",
+        "entity_type": "racing",
+        "continent": null,
+        "color_coverage": {"black": 1.0},
+        "group": "maritime",
+    },
 ]
 
 
