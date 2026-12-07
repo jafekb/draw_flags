@@ -2001,9 +2001,7 @@ def main():
         for i, x in enumerate(active):
             x_wiki = (x.get("wikipedia_url") or "").lower()
             is_pal_alias = entry["name"] == "Palestine" and x["name"] == "State of Palestine"
-            is_base_wiki = (
-                i < base_len and i not in replaced_base and cf_wiki and x_wiki == cf_wiki
-            )
+            is_base_wiki = i < base_len and i not in replaced_base and cf_wiki and x_wiki == cf_wiki
             if (x["group"], x["name"]) == key or is_base_wiki or is_pal_alias:
                 idx = i
                 break
