@@ -1024,15 +1024,18 @@
           layout: (f.visual && f.visual.layout) ? f.visual.layout : ''
         });
       }
+      const baseLen = out.length;
+      const replacedBase = new Set();
       for (const cf of CUSTOM_FLAGS) {
         const dedupKey = `${cf.group}:${cf.name}`;
-        const existingIdx = out.findIndex(x =>
+        const existingIdx = out.findIndex((x, i) =>
           `${x.group}:${x.name}` === dedupKey ||
-          (cf.wikiUrl && x.wikiUrl && x.wikiUrl.toLowerCase() === cf.wikiUrl.toLowerCase()) ||
+          (i < baseLen && !replacedBase.has(i) && cf.wikiUrl && x.wikiUrl && x.wikiUrl.toLowerCase() === cf.wikiUrl.toLowerCase()) ||
           (cf.name === 'Palestine' && x.name === 'State of Palestine')
         );
         if (existingIdx >= 0) {
           out[existingIdx] = cf;
+          if (existingIdx < baseLen) replacedBase.add(existingIdx);
         } else {
           seenNames.add(dedupKey);
           out.push(cf);
